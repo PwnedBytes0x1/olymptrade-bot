@@ -1,0 +1,82 @@
+# OlympTrade Bot Configuration
+# Copy to config.local.yaml and modify for your settings
+
+# ─── Strategy Parameters ──────────────────────────────────────────────
+strategy:
+  timeframe_seconds: 300              # 5-minute candles
+  trade_duration_seconds: 300         # Trade expiry = 1 candle
+  lookback_candles: 100               # Candles needed for indicators
+  min_candles_for_signal: 30          # Minimum before generating signals
+
+  indicators:
+    ema_fast: 7
+    ema_slow: 26
+    rsi_period: 14
+    rsi_threshold: 50
+    macd_fast: 12
+    macd_slow: 26
+    macd_signal: 9
+
+# ─── Risk Management ──────────────────────────────────────────────────
+risk:
+  account_risk_pct: 0.02              # Max 2% per trade
+  kelly_fraction: 0.25                # Quarter-Kelly (conservative)
+  estimated_win_rate: 0.55            # Conservative estimate for Kelly
+  payout_rate: 0.95                   # OlympTrade typical payout
+  max_daily_loss_pct: 0.05            # Stop trading if daily loss > 5%
+  max_consecutive_losses: 3           # Reduce size after 3, stop after 5
+  max_daily_trades: 30                # Max trades per day
+  max_concurrent_trades: 3            # Max open positions
+  min_trade_amount: 1.0               # Minimum trade size ($)
+  max_trade_amount: 100.0             # Maximum trade size ($)
+
+# ─── Session Filter ───────────────────────────────────────────────────
+sessions:
+  enabled: true
+  trading_hours_utc:
+    - start: 8                        # London open
+      end: 12
+    - start: 13                       # NY overlap
+      end: 17
+  avoid_news_minutes: 15              # Minutes before/after major news
+  weekend_trading: false              # OTC markets on weekends
+
+# ─── Assets ───────────────────────────────────────────────────────────
+assets:
+  enabled_pairs:
+    - EURUSD
+    - GBPUSD
+    - USDJPY
+    - AUDUSD
+    - USDCAD
+    - EURJPY
+    - GBPJPY
+  min_atr_threshold: 0.0005           # Min volatility (5 pips)
+  max_atr_threshold: 0.0020           # Max volatility (20 pips)
+  min_payout: 0.85                    # Minimum 85% payout
+
+# ─── Execution ────────────────────────────────────────────────────────
+execution:
+  demo_mode: true
+  log_level: "INFO"
+  log_trades_csv: true
+  log_signals_csv: true
+  log_equity_csv: true
+  data_dir: "data"
+  logs_dir: "logs"
+
+# ─── API Connection ───────────────────────────────────────────────────
+api:
+  websocket_uri: "wss://ws.olymptrade.com/otp?cid_ver=1&cid_app=web%40OlympTrade%402025.3.26878%4026878&cid_device=%40%40desktop&cid_os=mac_os%4010.15.7"
+  ping_interval: 25
+  response_timeout: 15
+  reconnect_attempts: 5
+  reconnect_delay: 5
+
+# ─── Backtest ─────────────────────────────────────────────────────────
+backtest:
+  start_date: "2024-01-01"
+  end_date: "2024-12-31"
+  initial_balance: 10000
+  commission_per_trade: 0.0
+  slippage_pct: 0.0

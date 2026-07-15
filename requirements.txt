@@ -1,0 +1,9 @@
+# OlympTrade Bot Dependencies
+numpy>=1.24
+pyyaml>=6.0
+websockets>=11.0
+aiohttp>=3.8
+pandas>=2.0
+python-dotenv>=1.0
+olymptrade-ws>=0.1
+olymptrade-ws>=0.1.0
