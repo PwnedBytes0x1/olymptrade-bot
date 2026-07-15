@@ -19,11 +19,11 @@
 
 A research-backed strategy requiring **all three conditions** to align within a **5-candle window** (25 minutes on 5m timeframe).
 
-| # | Component | Indicator | Trigger Condition | Window |
-|---|-----------|-----------|-------------------|--------|
-| 1️⃣ | **Trend** | EMA(7) / EMA(26) | EMA7 crosses **above** EMA26 + Price > EMA7 | 5 candles |
-| 2️⃣ | **Momentum** | RSI(14) | RSI crosses **50 from below**, stays in neutral zone (30–70) | 5 candles |
-| 3️⃣ | **Confirmation** | MACD(7,26,9) | Histogram turns **positive** (bullish momentum) | 5 candles |
+| Component | Indicator | Trigger Condition | Window |
+|-----------|-----------|-------------------|--------|
+| **Trend** | EMA(7) / EMA(26) | EMA7 crosses **above** EMA26 + Price > EMA7 | 5 candles |
+| **Momentum** | RSI(14) | RSI crosses **50 from below**, stays in neutral zone (30–70) | 5 candles |
+| **Confirmation** | MACD(7,26,9) | Histogram turns **positive** (bullish momentum) | 5 candles |
 
 | Parameter | Value | Notes |
 |-----------|-------|-------|
